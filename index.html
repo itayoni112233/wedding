@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#6B2333">
 <meta name="apple-mobile-web-app-title" content="החתונה">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
 body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -746,6 +750,9 @@ body:not([data-tab="budget"]) .mini-bar{display:none}
   if(m){try{localStorage.setItem(CODE_KEY,m[1])}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
   let code=null;try{code=localStorage.getItem(CODE_KEY)}catch(e){}
   if(!code&&m)code=m[1];
+  // אייפון: אייקון במסך הבית שומר זיכרון נפרד מספארי, אז משאירים את הקוד בכתובת כדי שיעבור לאייקון
+  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(code&&isIOS&&window.navigator.standalone!==true&&!location.hash.includes("k="))history.replaceState(null,"",location.pathname+location.search+"#k="+code);
 
   async function rpc(fn,body){
     const r=await fetch(URL_+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
